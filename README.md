@@ -77,6 +77,9 @@ The numbers below are from 15 December 2026, when the API returned 384 trials.
   used by the searches, so I removed them.
 - **SQLite.** It needs no server, so anyone can run the project immediately. I would
   move to PostgreSQL if several processes needed to write at the same time.
+- **Only the needed fields are downloaded.** Asking the API for 12 fields instead of
+  full records cut the download from 14.1 MB to 0.2 MB, with an identical database.
+  A new field has to be added to `FIELDS` in `fetch.py` as well.
 
 ## Limits
 

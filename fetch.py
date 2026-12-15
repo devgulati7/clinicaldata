@@ -3,6 +3,21 @@ import urllib.parse
 import urllib.request
 
 API_URL = "https://clinicaltrials.gov/api/v2/studies"
+# Only the fields parse.py uses. Add new ones here too.
+FIELDS = ",".join([
+    "NCTId",
+    "BriefTitle",
+    "OverallStatus",
+    "Phase",
+    "Condition",
+    "LeadSponsorName",
+    "LeadSponsorClass",
+    "CollaboratorName",
+    "CollaboratorClass",
+    "LastUpdatePostDate",
+    "EnrollmentCount",
+    "StartDate",
+])
 
 
 def fetch_trials(condition, phase, page_size=100):
@@ -11,6 +26,7 @@ def fetch_trials(condition, phase, page_size=100):
         "query.cond": condition,
         "filter.advanced": f"AREA[Phase]{phase}",
         "pageSize": page_size,
+        "fields": FIELDS,
     }
     while True:
         url = API_URL + "?" + urllib.parse.urlencode(params)
