@@ -34,7 +34,6 @@ CREATE TABLE trial_collaborators (
     PRIMARY KEY (nct_id, sponsor_id)
 );
 
-CREATE INDEX idx_phases_phase         ON trial_phases(phase);
-CREATE INDEX idx_conditions_condition ON trial_conditions(condition);
+
+
 CREATE INDEX idx_trials_status        ON trials(overall_status);
-CREATE INDEX idx_trials_lead_sponsor  ON trials(lead_sponsor_id);
