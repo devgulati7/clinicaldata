@@ -73,8 +73,8 @@ The numbers below are from 15 December 2026, when the API returned 384 trials.
   as it was.
 - **Dates are stored as text.** 125 trials give a start date with only a year and
   month. Text keeps what the registry says without inventing a day.
-- **Only one extra index.** I checked the query plans and removed three indexes that
-  the searches did not use.
+- - **Only one extra index.** The query plans showed that three other indexes were not
+  used by the searches, so I removed them.
 - **SQLite.** It needs no server, so anyone can run the project immediately. I would
   move to PostgreSQL if several processes needed to write at the same time.
 
